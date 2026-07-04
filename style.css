@@ -1,0 +1,195 @@
+/* --- Global Reset & Variables --- */
+:root {
+    --bg-color: #f0f4f8;          /* Soft blue/light gray background */
+    --card-bg: #ffffff;           /* White card background */
+    --primary-color: #3b82f6;     /* Modern vibrant blue */
+    --primary-hover: #2563eb;     /* Darker blue for hover state */
+    --text-main: #1e293b;         /* Dark slate for readable text */
+    --text-muted: #64748b;        /* Muted gray for labels/placeholders */
+    --border-color: #cbd5e1;      /* Light border gray */
+    --border-focus: #93c5fd;      /* Light blue glow for inputs */
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* --- Centering the App --- */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center;     /* Centers vertically */
+    padding: 20px;
+}
+
+/* --- The White Card Container --- */
+.todo-container {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 440px;
+    padding: 32px;
+    border-radius: 16px;     /* Rounded corners */
+    box-shadow: var(--shadow);
+}
+
+/* --- Typography & Spacing --- */
+h1 {
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 1.5px;
+    margin-bottom: 24px;
+    color: var(--text-main);
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background-color: #e2e8f0;
+    margin: 24px 0;
+}
+
+/* --- Input Boxes Styling --- */
+.input-section, .search-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;                /* Nice layout spacing */
+}
+
+.search-section label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    color: var(--text-main);
+    transition: all 0.2s ease; /* Smooth interaction transition */
+}
+
+input[type="text"]::placeholder {
+    color: var(--text-muted);
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--border-focus);
+}
+
+/* --- Blue Button with Hover Effect --- */
+#addTaskBtn {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#addTaskBtn:hover {
+    background-color: var(--primary-hover);
+}
+
+#addTaskBtn:active {
+    transform: scale(0.98); /* Subtle click behavior */
+}
+
+/* --- Task List Items Container --- */
+.todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;               /* Spacing between list items */
+    max-height: 280px;
+    overflow-y: auto;        /* Scrollable if list gets too long */
+}
+
+/* --- Task List Item Styling --- */
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background-color: #f8fafc; /* Subtle tint background for inner list cards */
+    border: 1px solid #edf2f7;
+    border-radius: 8px;
+    transition: 
+     border-color .2s ease,
+     box-shadow .2s ease;
+    
+}
+
+.todo-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+.deleteBtn{
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+.todo-item.completed .task-text {
+    color: #2ec4b6; /* Optional Green color */
+    text-decoration: line-through; /* Strikethrough */
+}
+.task-stats {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+#emptyMessage {
+    text-align: center;
+    color: gray;
+    margin: 20px 0;
+    font-size: 16px;
+}
+.filter-section{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.filter-section button{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#3b82f6;
+    color:white;
+    font-weight:bold;
+}
+
+.filter-section button:hover{
+    background:#2563eb;
+}
+.active-filter {
+    background-color: #1d4ed8 !important;
+    color: white;
+}
+.completed .task-text {
+    text-decoration: line-through;
+    color: #16a34a;
+    opacity: 0.7;
+}
